@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080c">
+<meta name="description" content="LINK BIO">
+<title>LINK BIO</title>
+<link rel="icon" href="Assets/logo.png">
+<link rel="preload" as="image" href="Assets/background.gif">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-ring"><img src="Assets/logo.png" alt=""></div>
+  <b>KAYS VN🇻🇳</b>
+  <div class="ld-bar"><i></i></div>
+</div>
+
+<div id="bg"><img id="bgImg" src="Assets/background.gif" alt=""></div>
+<div id="shade"></div>
+<div id="light"></div>
+<canvas id="fx"></canvas>
+<div id="cur"></div><div id="curDot"></div>
+
+<main>
+  <header class="bar glass reveal">
+    <time id="date"></time>
+    <time id="clock"></time>
+    <button id="themeBtn" class="mag" aria-label="Đổi chế độ sáng / tối">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/></svg>
+    </button>
+  </header>
+
+  <section class="card glass tilt reveal">
+    <div class="avatar"><img id="avatar" src="Assets/logo.png" alt="Ảnh đại diện"></div>
+    <h1 id="name"></h1>
+    <p class="status"><i></i><span id="statusText"></span></p>
+    <p id="bio"></p>
+    <nav id="socials" class="socials" aria-label="Mạng xã hội"></nav>
+  </section>
+
+  <section id="links" class="links" aria-label="Liên kết"></section>
+</main>
+
+<aside class="dock glass reveal" aria-label="Trình phát nhạc">
+  <button id="play" class="play mag" aria-label="Phát / Tạm dừng">
+    <svg id="icPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <svg id="icPause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  </button>
+  <div class="info">
+    <span id="song">Đang tải…</span>
+    <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <input id="vol" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Âm lượng">
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
