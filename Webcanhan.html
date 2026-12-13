@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nguyễn Thành 9@4</title>
+<title>Nguyễn-Thành-9@4</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -184,6 +184,10 @@ section{
  margin:15px 0;
 }
 .product button{width:100%}
+.viewer-btn{
+  margin-top:10px;
+  display:block;
+}
 
 /* ABOUT */
 .about{
@@ -355,7 +359,7 @@ footer a{
 <body>
 
 <header>
- <div class="logo">Nguyễn Thành<span> 9@4 </span></div>
+ <div class="logo">Nguyễn Thành<span> 9@4</span></div>
  <nav>
   <a href="#home">Trang chủ</a>
   <a href="#products">Kho code</a>
@@ -375,9 +379,9 @@ footer a{
  </video>
 
  <div class="hero-content reveal">
-  <h1>Nguyễn Thành<span> 9@4</span></h1>
+  <h1>Nguyễn Thành<span>9@4</span></h1>
   <p>
-   Chào mừng đến với Nguyễn Thành 9@4.
+   Chào mừng đến với Nguyễn-Thành-9@4.
    Nơi chia sẻ và cung cấp các sản phẩm code,
    công cụ lập trình và tài nguyên công nghệ.
   </p>
@@ -393,7 +397,7 @@ footer a{
 <section id="products">
  <div class="section-title reveal">
   <h2>KHO <span>CODE</span></h2>
-  <p>Khám phá các sản phẩm của Nguyễn Thành 9@4</p>
+  <p>Khám phá các sản phẩm của Nguyễn-Thành-9@4</p>
  </div>
  <div class="products" id="productList"></div>
 </section>
@@ -401,11 +405,11 @@ footer a{
 <!-- GIỚI THIỆU -->
 <section class="about" id="about">
  <div class="reveal">
-  <h2>ABOUT <span style="color:var(--green)">Nguyễn Thành 9@4 STORE</span></h2>
+  <h2>ABOUT <br><span style="color:var(--green)">Nguyễn-Thành-9@4</span></h2>
   <p>
-   Nguyễn Thành 9@4 là nơi cung cấp các tài nguyên
-   lập trình, mã nguồn và công cụ hỗ trợ học tập.<br>
-   chuyên về HTML,JavaScript,Css.
+   Nguyễn-Thành-9@4 là nơi cung cấp các tài nguyên
+   lập trình,<br> mã nguồn và công cụ hỗ trợ học tập.
+   <p>Chuyên về HTML,CSS,JAVASCRIPT</p>
   </p>
  </div>
 
@@ -436,17 +440,18 @@ footer a{
   <input id="newPrice" placeholder="Giá sản phẩm">
   <input id="newImage" placeholder="URL ảnh sản phẩm">
   <input id="newLink" placeholder="Link tải sản phẩm">
+  <input id="newViewer" placeholder="Link Viewer (ví dụ: lov.html) — không bắt buộc">
   <button class="btn" onclick="addProduct()">Thêm sản phẩm</button>
  </div>
 </section>
 
 <!-- LIÊN HỆ -->
 <footer id="contact">
- <h2>Nguyễn Thành 9@4</h2>
- <p>© 2026 Nguyễn Thành 9@4. All rights reserved.</p>
- <p>Liên hệ: <a href="mailto:azarenka66646@gmail.com">azarenka66646@gmail.com</a></p>
- <p>Facebook: <a href="https://www.facebook.com/nguyen.thanh.295894?locale=vi_VN">Nguyễn Thành 9@4</a></p>
- <p>Website: Nguyễn Thành 9@4</p>
+ <h2>Nguyễn-Thành-9@4</h2>
+ <p>© 2026 Nguyễn-Thành-9@4. All rights reserved.</p>
+ <p>Liên hệ: <a href="mailto:kenstore@example.com">kenstore@example.com</a></p>
+ <p>Facebook: <a href="#">Nguyễn-Thành-9@4</a></p>
+ <p>Website: Nguyễn-Thành-9@4</p>
 </footer>
 
 <!-- FORM ĐĂNG NHẬP -->
@@ -479,33 +484,51 @@ footer a{
 
 
 /* CẤU HÌNH */
-const ADMIN_EMAIL="admin@Nguyễn Thành 9@4code.store";
+const ADMIN_EMAIL="admin@kencode.store";
 
-let products=JSON.parse(localStorage.getItem("Nguyễn Thành 9@4_products"))||[
+let products=JSON.parse(localStorage.getItem("ken_products"))||[
  {
   id:1,
   name:"Cây Thông Gắn Tên Python",
-  description:"code ngắn lắm yên tâm ",
+  description:"code ngắn lắm yên tâm",
   price:"Miễn phí",
-  image:"https://i.postimg.cc/Ss8dKLWh/caythong.jpg",
-  link:"https://www.mediafire.com/file/qf8kcs3hax9wsx9/python.py/file"
+  image:"https://i.postimg.cc/vHXdJTK3/bandicam-2026-12-11-06-00-36-447.jpg",
+  link:"https://www.mediafire.com/file/qf8kcs3hax9wsx9/python.py/file",
+  viewer:"#"
  },
  {
   id:2,
-  name:"Troll Tỏ tình",
-  description:"xem hết mới hay",
+  name:"Troll !",
+  description:"Troll là kay",
   price:"Miễn phí",
   image:"https://i.postimg.cc/MGL3HKNR/lov.png",
-  link:"https://www.mediafire.com/file/i1s1hrzizx3qkp9/troll.rar/file"
+  link:"https://www.mediafire.com/file/i1s1hrzizx3qkp9/troll.rar/file",
+  viewer:"lov.html"
  }
 ];
 
-let currentUser=JSON.parse(sessionStorage.getItem("Nguyễn Thành 9@4_user"))||null;
+// XÓA SẢN PHẨM DEVELOPER TOOLS (kể cả dữ liệu cũ trong LocalStorage).
+products = products.filter(p =>
+  String(p.name || "").trim().toLowerCase() !== "developer tools"
+);
+localStorage.setItem("ken_products", JSON.stringify(products));
+
+// Cập nhật Viewer cho dữ liệu cũ đã lưu trong trình duyệt.
+const pythonTreeProduct=products.find(p=>p.id===1);
+if(pythonTreeProduct){
+  pythonTreeProduct.viewer="#";
+}
+const trollProduct=products.find(p=>p.id===2);
+if(trollProduct){
+  trollProduct.viewer="lov.html";
+}
+
+let currentUser=JSON.parse(sessionStorage.getItem("ken_user"))||null;
 let isRegister=false;
 
 /* LƯU SẢN PHẨM */
 function saveProducts(){
- localStorage.setItem("Nguyễn Thành 9@4_products",JSON.stringify(products));
+ localStorage.setItem("ken_products",JSON.stringify(products));
 }
 
 /* HIỂN THỊ SẢN PHẨM */
@@ -521,7 +544,7 @@ function renderProducts(){
   img.src=p.image;
   img.alt=p.name;
   img.onerror=()=>{
-   img.src="https://placehold.co/600x300/111/00ff9d?text=Nguyễn Thành 9@4+CODE";
+   img.src="https://placehold.co/600x300/111/00ff9d?text=KEN+CODE";
   };
 
   const content=document.createElement("div");
@@ -542,7 +565,12 @@ function renderProducts(){
   btn.textContent="DOWNLOAD";
   btn.onclick=()=>downloadProduct(p.id);
 
-  content.append(title,desc,price,btn);
+  const viewerBtn=document.createElement("button");
+  viewerBtn.className="btn btn-outline viewer-btn";
+  viewerBtn.textContent="VIEWER";
+  viewerBtn.onclick=()=>viewProduct(p.id);
+
+  content.append(title,desc,price,btn,viewerBtn);
   card.append(img,content);
   list.append(card);
  });
@@ -580,7 +608,7 @@ function switchAuth(){
 
 /* XỬ LÝ TÀI KHOẢN */
 function submitAuth(){
- let users=JSON.parse(localStorage.getItem("Nguyễn Thành 9@4_users"))||[];
+ let users=JSON.parse(localStorage.getItem("ken_users"))||[];
 
  if(isRegister){
   const name=document.getElementById("regName").value.trim();
@@ -605,7 +633,7 @@ function submitAuth(){
   }
 
   users.push({name,email,password});
-  localStorage.setItem("Nguyễn Thành 9@4_users",JSON.stringify(users));
+  localStorage.setItem("ken_users",JSON.stringify(users));
 
   alert("Đăng ký thành công! Hãy đăng nhập.");
 
@@ -626,7 +654,7 @@ function submitAuth(){
   }
 
   currentUser=user;
-  sessionStorage.setItem("Nguyễn Thành 9@4_user",JSON.stringify(user));
+  sessionStorage.setItem("ken_user",JSON.stringify(user));
   closeAuth();
   updateAccount();
   alert("Đăng nhập thành công!");
@@ -636,7 +664,7 @@ function submitAuth(){
 /* ĐĂNG XUẤT */
 function logout(){
  currentUser=null;
- sessionStorage.removeItem("Nguyễn Thành 9@4_user");
+ sessionStorage.removeItem("ken_user");
  updateAccount();
  alert("Đã đăng xuất!");
 }
@@ -673,7 +701,7 @@ function downloadProduct(id){
  const p=products.find(x=>x.id===id);
  if(!p)return;
 
- let history=JSON.parse(localStorage.getItem("Nguyễn Thành 9@4_history"))||[];
+ let history=JSON.parse(localStorage.getItem("ken_history"))||[];
 
  history.unshift({
   user:currentUser.email,
@@ -681,7 +709,7 @@ function downloadProduct(id){
   date:new Date().toLocaleString("vi-VN")
  });
 
- localStorage.setItem("Nguyễn Thành 9@4_history",JSON.stringify(history));
+ localStorage.setItem("ken_history",JSON.stringify(history));
 
  if(p.link&&p.link!=="#"){
   window.open(p.link,"_blank","noopener");
@@ -689,6 +717,20 @@ function downloadProduct(id){
   alert("Sản phẩm mẫu chưa có link tải. Admin hãy cập nhật link.");
  }
  renderHistory();
+}
+
+/* VIEWER */
+function viewProduct(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+
+  if(!p.viewer || p.viewer==="#"){
+    alert("Sản phẩm này chưa có trang Viewer!");
+    return;
+  }
+
+  // Mở Viewer ngay trong tab hiện tại (trang cửa hàng được ẩn đi)
+  window.location.href=p.viewer;
 }
 
 /* LỊCH SỬ */
@@ -700,7 +742,7 @@ function renderHistory(){
   return;
  }
 
- const history=JSON.parse(localStorage.getItem("Nguyễn Thành 9@4_history"))||[];
+ const history=JSON.parse(localStorage.getItem("ken_history"))||[];
  const mine=history.filter(x=>x.user===currentUser.email);
 
  box.innerHTML=mine.length
@@ -727,6 +769,7 @@ function addProduct(){
  const price=document.getElementById("newPrice").value.trim();
  const image=document.getElementById("newImage").value.trim();
  const link=document.getElementById("newLink").value.trim();
+ const viewer=document.getElementById("newViewer").value.trim();
 
  if(!name||!description||!price||!link){
   alert("Vui lòng nhập tên, mô tả, giá và link tải!");
@@ -738,15 +781,16 @@ function addProduct(){
   name,
   description,
   price,
-  image:image||"https://placehold.co/600x300/111/00ff9d?text=Nguyễn Thành 9@4+CODE",
-  link
+  image:image||"https://placehold.co/600x300/111/00ff9d?text=KEN+CODE",
+  link,
+  viewer:viewer||"#"
  });
 
  saveProducts();
  renderProducts();
  alert("Đã thêm sản phẩm!");
 
- ["newName","newDescription","newPrice","newImage","newLink"]
+ ["newName","newDescription","newPrice","newImage","newLink","newViewer"]
  .forEach(id=>document.getElementById(id).value="");
 }
 
