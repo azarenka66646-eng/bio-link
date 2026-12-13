@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nguyễn Thành 9@4</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#050505;
+ --panel:#101010;
+ --green:#00ff9d;
+ --text:#eee;
+ --muted:#999;
+}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+ min-height:75px;
+ padding:12px 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ background:#090909;
+ border-bottom:1px solid #1d1d1d;
+ position:sticky;
+ top:0;
+ z-index:20;
+}
+.logo{
+ font-size:23px;
+ font-weight:900;
+ color:var(--green);
+}
+.logo span{color:white}
+nav{
+ display:flex;
+ gap:20px;
+ align-items:center;
+ flex-wrap:wrap;
+}
+nav a{
+ color:#ddd;
+ text-decoration:none;
+ font-size:14px;
+ transition:.3s;
+}
+nav a:hover{color:var(--green)}
+.btn{
+ background:var(--green);
+ color:#000;
+ border:0;
+ border-radius:7px;
+ padding:11px 18px;
+ font-weight:bold;
+ transition:.25s;
+}
+.btn:hover{
+ box-shadow:0 0 18px #00ff9d88;
+ transform:translateY(-2px);
+}
+.btn-outline{
+ background:transparent;
+ color:var(--green);
+ border:1px solid var(--green);
+}
+section{
+ padding:75px 8%;
+ scroll-margin-top:75px;
+}
+
+/* HERO VIDEO */
+.hero{
+ min-height:500px;
+ display:flex;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+ background:#000;
+ padding:75px 8%;
+}
+.hero video{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ z-index:0;
+}
+.hero::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.4));
+ z-index:1;
+ pointer-events:none;
+}
+.hero-content{
+ position:relative;
+ z-index:2;
+ width:100%;
+}
+.hero h1{
+ font-size:clamp(38px,6vw,65px);
+ margin-bottom:18px;
+}
+.hero h1 span{color:var(--green)}
+.hero p{
+ color:#ccc;
+ line-height:1.8;
+ max-width:550px;
+}
+.hero-buttons{
+ display:flex;
+ gap:12px;
+ margin-top:25px;
+ flex-wrap:wrap;
+}
+.hero-buttons a{text-decoration:none}
+.sound-btn{
+ margin-top:20px;
+ background:#111c;
+ color:var(--green);
+ border:1px solid var(--green);
+ padding:10px 15px;
+ border-radius:7px;
+}
+
+/* TITLES */
+.section-title{
+ text-align:center;
+ margin-bottom:40px;
+}
+.section-title h2{font-size:32px}
+.section-title span{color:var(--green)}
+.section-title p{
+ color:var(--muted);
+ margin-top:10px;
+}
+
+/* PRODUCTS */
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:22px;
+}
+.product{
+ background:var(--panel);
+ border:1px solid #242424;
+ border-radius:12px;
+ overflow:hidden;
+ transition:.3s;
+}
+.product:hover{
+ transform:translateY(-7px);
+ border-color:var(--green);
+ box-shadow:0 8px 25px #00ff9d15;
+}
+.product img{
+ width:100%;
+ height:155px;
+ object-fit:cover;
+}
+.product-content{padding:20px}
+.product h3{margin-bottom:10px}
+.product p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.6;
+}
+.price{
+ color:var(--green);
+ font-weight:bold;
+ margin:15px 0;
+}
+.product button{width:100%}
+
+/* ABOUT */
+.about{
+ background:#0a0a0a;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:35px;
+ align-items:center;
+}
+.about video{
+ width:100%;
+ border-radius:12px;
+ background:#151515;
+ border:1px solid #333;
+}
+.about p{
+ color:#aaa;
+ line-height:1.8;
+ margin-top:15px;
+}
+.about h2{font-size:32px}
+
+/* HISTORY */
+.history-list{display:grid;gap:12px}
+.history-item{
+ padding:16px;
+ background:#111;
+ border:1px solid #252525;
+ border-radius:8px;
+ color:#bbb;
+}
+
+/* ADMIN */
+#adminPanel{
+ margin-top:25px;
+ background:#101010;
+ border:1px solid #333;
+ padding:20px;
+ border-radius:10px;
+}
+#adminPanel input{
+ display:block;
+ width:100%;
+ padding:13px;
+ margin:10px 0;
+ background:#080808;
+ border:1px solid #333;
+ color:white;
+ border-radius:7px;
+ outline:none;
+}
+#adminPanel input:focus{border-color:var(--green)}
+
+/* FOOTER */
+footer{
+ background:#090909;
+ padding:45px 8%;
+ border-top:1px solid #222;
+}
+footer h2{
+ color:var(--green);
+ margin-bottom:15px;
+}
+footer p{
+ color:#aaa;
+ line-height:2;
+}
+footer a{
+ color:var(--green);
+ text-decoration:none;
+}
+
+/* AUTH */
+.overlay{
+ position:fixed;
+ inset:0;
+ background:#000d;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ z-index:100;
+ padding:15px;
+ backdrop-filter:blur(5px);
+}
+.modal{
+ background:#111;
+ border:1px solid #333;
+ width:100%;
+ max-width:400px;
+ padding:28px;
+ border-radius:13px;
+ animation:popup .3s ease;
+}
+@keyframes popup{
+ from{opacity:0;transform:translateY(20px) scale(.96)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.modal h2{
+ margin-bottom:20px;
+ color:var(--green);
+}
+.modal input{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ background:#080808;
+ border:1px solid #333;
+ color:white;
+ border-radius:7px;
+ outline:none;
+}
+.modal input:focus{border-color:var(--green)}
+.modal button{
+ width:100%;
+ margin-top:12px;
+}
+.close{
+ float:right;
+ color:#aaa;
+ cursor:pointer;
+ font-size:22px;
+}
+.switch{
+ color:var(--green);
+ cursor:pointer;
+}
+.hidden{display:none!important}
+
+/* ANIMATION */
+.reveal{
+ opacity:0;
+ transform:translateY(25px);
+ transition:.7s;
+}
+.reveal.show{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* MOBILE */
+@media(max-width:700px){
+ header{
+  padding:12px 4%;
+  flex-wrap:wrap;
+ }
+ nav{gap:12px}
+ nav a{font-size:12px}
+ .hero{
+  min-height:480px;
+  padding:55px 5%;
+ }
+ .hero h1{font-size:40px}
+ .about{grid-template-columns:1fr}
+ section{padding:55px 5%}
+ .products{
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ *{
+  scroll-behavior:auto!important;
+  transition:none!important;
+  animation:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">Nguyễn Thành<span> 9@4 </span></div>
+ <nav>
+  <a href="#home">Trang chủ</a>
+  <a href="#products">Kho code</a>
+  <a href="#about">Giới thiệu</a>
+  <a href="#history">Lịch sử</a>
+  <a href="#contact">Liên hệ</a>
+  <button class="btn" id="authButton" onclick="openAuth()">Đăng nhập</button>
+ </nav>
+</header>
+
+<!-- TRANG CHỦ -->
+<section class="hero" id="home">
+
+ <video id="backgroundVideo" autoplay loop playsinline preload="auto">
+  <source src="1.mp4" type="video/mp4">
+  Trình duyệt không hỗ trợ video.
+ </video>
+
+ <div class="hero-content reveal">
+  <h1>Nguyễn Thành<span> 9@4</span></h1>
+  <p>
+   Chào mừng đến với Nguyễn Thành 9@4.
+   Nơi chia sẻ và cung cấp các sản phẩm code,
+   công cụ lập trình và tài nguyên công nghệ.
+  </p>
+
+  <div class="hero-buttons">
+   <a href="#products"><button class="btn">Khám phá kho code</button></a>
+   <a href="#about"><button class="btn btn-outline">Giới thiệu</button></a>
+  </div>
+
+</section>
+
+<!-- KHO CODE -->
+<section id="products">
+ <div class="section-title reveal">
+  <h2>KHO <span>CODE</span></h2>
+  <p>Khám phá các sản phẩm của Nguyễn Thành 9@4</p>
+ </div>
+ <div class="products" id="productList"></div>
+</section>
+
+<!-- GIỚI THIỆU -->
+<section class="about" id="about">
+ <div class="reveal">
+  <h2>ABOUT <span style="color:var(--green)">Nguyễn Thành 9@4 STORE</span></h2>
+  <p>
+   Nguyễn Thành 9@4 là nơi cung cấp các tài nguyên
+   lập trình, mã nguồn và công cụ hỗ trợ học tập.<br>
+   chuyên về HTML,JavaScript,Css.
+  </p>
+ </div>
+
+</section>
+
+<!-- LỊCH SỬ -->
+<section id="history">
+ <div class="section-title reveal">
+  <h2>LỊCH SỬ <span>HOẠT ĐỘNG</span></h2>
+  <p>Lịch sử tải xuống và hoạt động tài khoản</p>
+ </div>
+ <div class="history-list" id="historyList">
+  <div class="history-item">Đăng nhập để xem lịch sử của bạn.</div>
+ </div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="hidden">
+ <div class="section-title">
+  <h2>ADMIN <span>PANEL</span></h2>
+  <p>Quản lý sản phẩm cửa hàng</p>
+ </div>
+
+ <div id="adminPanel">
+  <h3>Thêm sản phẩm mới</h3>
+  <input id="newName" placeholder="Tên sản phẩm">
+  <input id="newDescription" placeholder="Mô tả sản phẩm">
+  <input id="newPrice" placeholder="Giá sản phẩm">
+  <input id="newImage" placeholder="URL ảnh sản phẩm">
+  <input id="newLink" placeholder="Link tải sản phẩm">
+  <button class="btn" onclick="addProduct()">Thêm sản phẩm</button>
+ </div>
+</section>
+
+<!-- LIÊN HỆ -->
+<footer id="contact">
+ <h2>Nguyễn Thành 9@4</h2>
+ <p>© 2026 Nguyễn Thành 9@4. All rights reserved.</p>
+ <p>Liên hệ: <a href="mailto:azarenka66646@gmail.com">azarenka66646@gmail.com</a></p>
+ <p>Facebook: <a href="https://www.facebook.com/nguyen.thanh.295894?locale=vi_VN">Nguyễn Thành 9@4</a></p>
+ <p>Website: Nguyễn Thành 9@4</p>
+</footer>
+
+<!-- FORM ĐĂNG NHẬP -->
+<div class="overlay" id="authOverlay">
+ <div class="modal">
+  <span class="close" onclick="closeAuth()">×</span>
+  <h2 id="authTitle">ĐĂNG NHẬP</h2>
+
+  <div id="registerFields" class="hidden">
+   <input id="regName" placeholder="Tên tài khoản">
+   <input id="regEmail" type="email" placeholder="Email">
+   <input id="regPassword" type="password" placeholder="Mật khẩu">
+  </div>
+
+  <div id="loginFields">
+   <input id="loginEmail" type="email" placeholder="Email">
+   <input id="loginPassword" type="password" placeholder="Mật khẩu">
+  </div>
+
+  <button class="btn" id="submitAuth" onclick="submitAuth()">Đăng nhập</button>
+
+  <p style="margin-top:18px;color:#aaa;font-size:14px" id="switchText">
+   Chưa có tài khoản?
+   <span class="switch" onclick="switchAuth()">Đăng ký</span>
+  </p>
+ </div>
+</div>
+
+<script>
+
+
+/* CẤU HÌNH */
+const ADMIN_EMAIL="admin@Nguyễn Thành 9@4code.store";
+
+let products=JSON.parse(localStorage.getItem("Nguyễn Thành 9@4_products"))||[
+ {
+  id:1,
+  name:"Cây Thông Gắn Tên Python",
+  description:"code ngắn lắm yên tâm ",
+  price:"Miễn phí",
+  image:"https://i.postimg.cc/Ss8dKLWh/caythong.jpg",
+  link:"https://www.mediafire.com/file/qf8kcs3hax9wsx9/python.py/file"
+ },
+ {
+  id:2,
+  name:"Troll Tỏ tình",
+  description:"xem hết mới hay",
+  price:"Miễn phí",
+  image:"https://i.postimg.cc/MGL3HKNR/lov.png",
+  link:"https://www.mediafire.com/file/i1s1hrzizx3qkp9/troll.rar/file"
+ }
+];
+
+let currentUser=JSON.parse(sessionStorage.getItem("Nguyễn Thành 9@4_user"))||null;
+let isRegister=false;
+
+/* LƯU SẢN PHẨM */
+function saveProducts(){
+ localStorage.setItem("Nguyễn Thành 9@4_products",JSON.stringify(products));
+}
+
+/* HIỂN THỊ SẢN PHẨM */
+function renderProducts(){
+ const list=document.getElementById("productList");
+ list.innerHTML="";
+
+ products.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="product reveal";
+
+  const img=document.createElement("img");
+  img.src=p.image;
+  img.alt=p.name;
+  img.onerror=()=>{
+   img.src="https://placehold.co/600x300/111/00ff9d?text=Nguyễn Thành 9@4+CODE";
+  };
+
+  const content=document.createElement("div");
+  content.className="product-content";
+
+  const title=document.createElement("h3");
+  title.textContent=p.name;
+
+  const desc=document.createElement("p");
+  desc.textContent=p.description;
+
+  const price=document.createElement("div");
+  price.className="price";
+  price.textContent=p.price;
+
+  const btn=document.createElement("button");
+  btn.className="btn";
+  btn.textContent="DOWNLOAD";
+  btn.onclick=()=>downloadProduct(p.id);
+
+  content.append(title,desc,price,btn);
+  card.append(img,content);
+  list.append(card);
+ });
+
+ observeReveal();
+}
+
+/* ĐĂNG NHẬP / ĐĂNG KÝ */
+function openAuth(){
+ document.getElementById("authOverlay").style.display="flex";
+}
+function closeAuth(){
+ document.getElementById("authOverlay").style.display="none";
+}
+function switchAuth(){
+ isRegister=!isRegister;
+
+ document.getElementById("authTitle").textContent=
+  isRegister?"ĐĂNG KÝ":"ĐĂNG NHẬP";
+
+ document.getElementById("registerFields")
+  .classList.toggle("hidden",!isRegister);
+
+ document.getElementById("loginFields")
+  .classList.toggle("hidden",isRegister);
+
+ document.getElementById("submitAuth").textContent=
+  isRegister?"Tạo tài khoản":"Đăng nhập";
+
+ document.getElementById("switchText").innerHTML=
+  isRegister
+  ?'Đã có tài khoản? <span class="switch" onclick="switchAuth()">Đăng nhập</span>'
+  :'Chưa có tài khoản? <span class="switch" onclick="switchAuth()">Đăng ký</span>';
+}
+
+/* XỬ LÝ TÀI KHOẢN */
+function submitAuth(){
+ let users=JSON.parse(localStorage.getItem("Nguyễn Thành 9@4_users"))||[];
+
+ if(isRegister){
+  const name=document.getElementById("regName").value.trim();
+  const email=document.getElementById("regEmail").value.trim().toLowerCase();
+  const password=document.getElementById("regPassword").value;
+
+  if(!name||!email||!password){
+   alert("Vui lòng nhập đầy đủ thông tin!");
+   return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+   alert("Email không hợp lệ!");
+   return;
+  }
+  if(password.length<6){
+   alert("Mật khẩu cần ít nhất 6 ký tự!");
+   return;
+  }
+  if(users.some(u=>u.email===email)){
+   alert("Email đã được đăng ký!");
+   return;
+  }
+
+  users.push({name,email,password});
+  localStorage.setItem("Nguyễn Thành 9@4_users",JSON.stringify(users));
+
+  alert("Đăng ký thành công! Hãy đăng nhập.");
+
+  document.getElementById("regName").value="";
+  document.getElementById("regEmail").value="";
+  document.getElementById("regPassword").value="";
+  switchAuth();
+
+ }else{
+  const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password=document.getElementById("loginPassword").value;
+
+  const user=users.find(u=>u.email===email&&u.password===password);
+
+  if(!user){
+   alert("Email hoặc mật khẩu không chính xác!");
+   return;
+  }
+
+  currentUser=user;
+  sessionStorage.setItem("Nguyễn Thành 9@4_user",JSON.stringify(user));
+  closeAuth();
+  updateAccount();
+  alert("Đăng nhập thành công!");
+ }
+}
+
+/* ĐĂNG XUẤT */
+function logout(){
+ currentUser=null;
+ sessionStorage.removeItem("Nguyễn Thành 9@4_user");
+ updateAccount();
+ alert("Đã đăng xuất!");
+}
+
+/* CẬP NHẬT TÀI KHOẢN */
+function updateAccount(){
+ const btn=document.getElementById("authButton");
+ const admin=document.getElementById("admin");
+
+ if(currentUser){
+  btn.textContent=currentUser.name+" | Đăng xuất";
+  btn.onclick=logout;
+
+  admin.classList.toggle(
+   "hidden",
+   currentUser.email!==ADMIN_EMAIL
+  );
+ }else{
+  btn.textContent="Đăng nhập";
+  btn.onclick=openAuth;
+  admin.classList.add("hidden");
+ }
+ renderHistory();
+}
+
+/* DOWNLOAD */
+function downloadProduct(id){
+ if(!currentUser){
+  alert("Vui lòng đăng nhập trước khi tải!");
+  openAuth();
+  return;
+ }
+
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+
+ let history=JSON.parse(localStorage.getItem("Nguyễn Thành 9@4_history"))||[];
+
+ history.unshift({
+  user:currentUser.email,
+  name:p.name,
+  date:new Date().toLocaleString("vi-VN")
+ });
+
+ localStorage.setItem("Nguyễn Thành 9@4_history",JSON.stringify(history));
+
+ if(p.link&&p.link!=="#"){
+  window.open(p.link,"_blank","noopener");
+ }else{
+  alert("Sản phẩm mẫu chưa có link tải. Admin hãy cập nhật link.");
+ }
+ renderHistory();
+}
+
+/* LỊCH SỬ */
+function renderHistory(){
+ const box=document.getElementById("historyList");
+
+ if(!currentUser){
+  box.innerHTML='<div class="history-item">Đăng nhập để xem lịch sử.</div>';
+  return;
+ }
+
+ const history=JSON.parse(localStorage.getItem("Nguyễn Thành 9@4_history"))||[];
+ const mine=history.filter(x=>x.user===currentUser.email);
+
+ box.innerHTML=mine.length
+  ?""
+  :"<div class='history-item'>Chưa có hoạt động.</div>";
+
+ mine.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="history-item";
+  div.textContent=item.name+" — "+item.date;
+  box.append(div);
+ });
+}
+
+/* ADMIN THÊM SẢN PHẨM */
+function addProduct(){
+ if(!currentUser||currentUser.email!==ADMIN_EMAIL){
+  alert("Bạn không có quyền Admin!");
+  return;
+ }
+
+ const name=document.getElementById("newName").value.trim();
+ const description=document.getElementById("newDescription").value.trim();
+ const price=document.getElementById("newPrice").value.trim();
+ const image=document.getElementById("newImage").value.trim();
+ const link=document.getElementById("newLink").value.trim();
+
+ if(!name||!description||!price||!link){
+  alert("Vui lòng nhập tên, mô tả, giá và link tải!");
+  return;
+ }
+
+ products.push({
+  id:Date.now(),
+  name,
+  description,
+  price,
+  image:image||"https://placehold.co/600x300/111/00ff9d?text=Nguyễn Thành 9@4+CODE",
+  link
+ });
+
+ saveProducts();
+ renderProducts();
+ alert("Đã thêm sản phẩm!");
+
+ ["newName","newDescription","newPrice","newImage","newLink"]
+ .forEach(id=>document.getElementById(id).value="");
+}
+
+/* HIỆU ỨNG CUỘN */
+function observeReveal(){
+ if(!("IntersectionObserver" in window)){
+  document.querySelectorAll(".reveal").forEach(el=>el.classList.add("show"));
+  return;
+ }
+
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("show");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.12});
+
+ document.querySelectorAll(".reveal:not(.show)")
+ .forEach(el=>observer.observe(el));
+}
+
+/* KHỞI CHẠY */
+renderProducts();
+updateAccount();
+observeReveal();
+</script>
+
+</body>
+</html>
