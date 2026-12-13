@@ -482,7 +482,11 @@ footer a{
 
 <script>
 
-
+/* Mở link tải ngay trên tab hiện tại, không bật tab mới */
+window.open = function(url){
+  window.location.href = url;
+};
+ 
 /* CẤU HÌNH */
 const ADMIN_EMAIL="admin@kencode.store";
 
@@ -814,11 +818,12 @@ function observeReveal(){
  .forEach(el=>observer.observe(el));
 }
 
-/* KHỞI CHẠY */
 renderProducts();
 updateAccount();
 observeReveal();
 </script>
+
+<!-- dán đoạn mới vào đây -->
 
 </body>
 </html>
