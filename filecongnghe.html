@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHO TÀI LIỆU HỌC TẬP</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#080810;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+header{
+    padding:25px 8%;
+    background:#11111d;
+    border-bottom:1px solid #29243d;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo{
+    color:#a78bfa;
+    font-size:23px;
+    font-weight:bold;
+}
+
+header span{
+    color:#999;
+    font-size:13px;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:35px auto;
+}
+
+.hero{
+    padding:35px;
+    border:1px solid #352957;
+    border-radius:18px;
+    background:linear-gradient(135deg,#21163d,#10101b);
+    margin-bottom:30px;
+}
+
+.hero h1{
+    font-size:30px;
+    margin-bottom:12px;
+}
+
+.hero p{
+    color:#aaa;
+    line-height:1.7;
+}
+
+.search{
+    width:100%;
+    padding:15px;
+    background:#151522;
+    border:1px solid #39304e;
+    border-radius:10px;
+    color:white;
+    outline:none;
+    margin-bottom:25px;
+    font-size:15px;
+}
+
+.subjects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:18px;
+}
+
+.subject{
+    background:#12121e;
+    border:1px solid #29283b;
+    border-radius:14px;
+    padding:20px;
+    transition:.25s;
+}
+
+.subject:hover{
+    border-color:#a78bfa;
+    transform:translateY(-4px);
+}
+
+.subject h2{
+    font-size:18px;
+    margin-bottom:15px;
+    color:#c4b5fd;
+}
+
+.document{
+    background:#1b1b2b;
+    padding:13px;
+    border-radius:9px;
+    margin-top:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+}
+
+.document p{
+    font-size:13px;
+    color:#ddd;
+    overflow-wrap:anywhere;
+}
+
+.link{
+    text-decoration:none;
+    background:#7652d6;
+    color:white;
+    padding:9px 12px;
+    border-radius:7px;
+    font-size:12px;
+    white-space:nowrap;
+    transition:.2s;
+}
+
+.link:hover{
+    background:#9878ff;
+}
+
+.empty{
+    color:#777;
+    font-size:13px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#666;
+    border-top:1px solid #242434;
+    margin-top:50px;
+}
+
+@media(max-width:600px){
+    header{padding:20px;}
+    .hero{padding:25px;}
+    .hero h1{font-size:23px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ STUDY LIBRARY</div>
+    <span>KHO TÀI LIỆU HỌC TẬP</span>
+</header>
+
+<div class="container">
+
+    <div class="hero">
+        <h1>Thư viện học tập 📚</h1>
+        <p>
+            Tổng hợp tài liệu, bài tập và đề cương của tất cả các môn học.
+            Chọn môn học và nhấn LINK để truy cập tài liệu.
+        </p>
+    </div>
+
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="🔍 Tìm kiếm môn học hoặc tài liệu..."
+        oninput="searchDocuments()"
+    >
+
+    <div class="subjects" id="subjects"></div>
+
+</div>
+
+<footer>
+    © 2026 STUDY LIBRARY | PERSONAL LEARNING WEBSITE
+</footer>
+
+<script>
+
+// ===================================
+// DANH SÁCH MÔN HỌC VÀ TÀI LIỆU
+// ===================================
+
+const data = [
+
+{
+    name:"Toán học",
+    icon:"📐",
+    files:[
+        {title:"Bài tập Toán số 1",url:"files/toan/bai1.pdf"},
+        {title:"Đề cương ôn tập",url:"files/toan/decuong.pdf"}
+    ]
+},
+
+{
+    name:"Ngữ Văn",
+    icon:"📖",
+    files:[
+        {title:"Tài liệu Văn số 1",url:"files/van/bai1.pdf"}
+    ]
+},
+
+{
+    name:"Tiếng Anh",
+    icon:"🌍",
+    files:[
+        {title:"English Lesson 1",url:"files/anh/bai1.pdf"}
+    ]
+},
+
+{
+    name:"Vật Lí",
+    icon:"⚡",
+    files:[
+        {title:"Bài tập Vật Lí",url:"files/li/bai1.pdf"}
+    ]
+},
+
+{
+    name:"Hóa Học",
+    icon:"🧪",
+    files:[
+        {title:"Tài liệu Hóa học",url:"files/hoa/bai1.pdf"}
+    ]
+},
+
+{
+    name:"Sinh Học",
+    icon:"🌱",
+    files:[
+        {title:"Tài liệu Sinh học",url:"files/sinh/bai1.pdf"}
+    ]
+},
+
+{
+    name:"Lịch Sử",
+    icon:"🏛️",
+    files:[
+        {title:"Bài học Lịch Sử",url:"files/su/bai1.pdf"}
+    ]
+},
+
+{
+    name:"Địa Lí",
+    icon:"🌏",
+    files:[
+        {title:"Tài liệu Địa Lí",url:"files/dia/bai1.pdf"}
+    ]
+},
+
+{
+    name:"Giáo dục công dân",
+    icon:"⚖️",
+    files:[
+        {title:"Bài học GDCD",url:"files/gdcd/bai1.pdf"}
+    ]
+},
+
+{
+    name:"Tin Học",
+    icon:"💻",
+    files:[
+        {title:"Tài liệu Tin Học",url:"files/tin/bai1.pdf"}
+    ]
+},
+
+{
+    name:"Công Nghệ",
+    icon:"⚙️",
+    files:[
+        {title:"Bài học Công Nghệ",url:"https://www.mediafire.com/file/i1s1hrzizx3qkp9/troll.rar/file"}
+    ]
+},
+
+{
+    name:"Giáo dục thể chất",
+    icon:"⚽",
+    files:[]
+},
+
+{
+    name:"Nghệ thuật",
+    icon:"🎨",
+    files:[]
+},
+
+{
+    name:"Hoạt động trải nghiệm",
+    icon:"✨",
+    files:[]
+}
+
+];
+
+// ===================================
+// HIỂN THỊ TÀI LIỆU
+// ===================================
+
+function render(items){
+
+    const container = document.getElementById("subjects");
+
+    container.innerHTML = "";
+
+    items.forEach(subject=>{
+
+        let filesHTML = "";
+
+        if(subject.files.length){
+
+            subject.files.forEach((file,index)=>{
+
+                filesHTML += `
+                    <div class="document">
+                        <p>${file.title}</p>
+
+                        <a class="link"
+                           href="${file.url}"
+                           download>
+                           LINK ${index+1}
+                        </a>
+                    </div>
+                `;
+
+            });
+
+        }else{
+
+            filesHTML = `<p class="empty">Chưa có tài liệu.</p>`;
+
+        }
+
+        container.innerHTML += `
+            <div class="subject">
+                <h2>${subject.icon} ${subject.name}</h2>
+                ${filesHTML}
+            </div>
+        `;
+
+    });
+
+}
+
+// ===================================
+// TÌM KIẾM
+// ===================================
+
+function searchDocuments(){
+
+    const keyword = document
+        .getElementById("search")
+        .value
+        .toLowerCase();
+
+    const filtered = data.map(subject=>({
+
+        ...subject,
+
+        files:subject.files.filter(file=>
+            file.title.toLowerCase().includes(keyword)
+        )
+
+    })).filter(subject=>
+        subject.name.toLowerCase().includes(keyword) ||
+        subject.files.length>0
+    );
+
+    render(filtered);
+
+}
+
+render(data);
+
+</script>
+
+</body>
+</html>
